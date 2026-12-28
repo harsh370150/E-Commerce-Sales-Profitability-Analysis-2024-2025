@@ -27,3 +27,21 @@ select Top 10 Customer_Name,ROUND(SUM(Sales), 2)  As Spending, COUNT(Customer_Na
 select Region, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by Region order by Revenue, Total_Profit Desc
 
 select City, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by City order by Revenue, Total_Profit Desc
+
+--What seasonal patterns exist in customer purchasing behavior, and when does the business experience peak demand?
+ 
+select 
+Case
+	When Month(Order_Date) In (11,12,1,2) Then 'Winter'
+	When Month(Order_Date) In (3,4,5,6) Then 'Summer'
+	When Month(Order_Date) In (7,8,9,10) Then 'Monsoon'
+	Else 'Autumn'
+End As Season, COUNT(*) as Purchasing_Count
+From dbo.Ecommerce_Sales_Data Group by 
+Case
+	When Month(Order_Date) In (11,12,1,2) Then 'Winter'
+	When Month(Order_Date) In (3,4,5,6) Then 'Summer'
+	When Month(Order_Date) In (7,8,9,10) Then 'Monsoon'
+	Else 'Autumn'
+End
+order by Purchasing_Count Desc
