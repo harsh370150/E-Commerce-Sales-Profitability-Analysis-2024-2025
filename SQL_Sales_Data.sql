@@ -9,3 +9,7 @@ Select Month(Order_Date) As Sales_Month, ROUND(SUM(Sales), 2)  As Revenue From d
 select Product_Name,ROUND(SUM(Sales), 2)  As Revenue,SUM(Quantity) as Sales_Volume, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by Product_Name order by ROUND(SUM(Sales), 2) Desc 
 
 select Category,ROUND(SUM(Sales), 2)  As Revenue, SUM(Quantity) as Sales_Volume, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by Category order by ROUND(SUM(Sales), 2) Desc 
+
+--Which products generate high revenue but low profit margins, and what factors contribute to this?
+
+select Product_Name,ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit, ROUND((SUM(Profit) * 100.0) / NULLIF(SUM(Sales), 0), 2) as Profit_Margin  From dbo.Ecommerce_Sales_Data group by Product_Name order by Profit_Margin
