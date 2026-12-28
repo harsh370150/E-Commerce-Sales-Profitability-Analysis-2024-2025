@@ -21,3 +21,9 @@ select Discount, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Tota
 --Who are the top 10 highest-value customers based on total spending, order frequency, and revenue contribution?
 
 select Top 10 Customer_Name,ROUND(SUM(Sales), 2)  As Spending, COUNT(Customer_Name) As Order_Frequency, ROUND(SUM(Profit), 2) as Revenue_Contribution From dbo.Ecommerce_Sales_Data group by Customer_Name order by Spending, Order_Frequency, Revenue_Contribution Desc
+
+--Which regions and cities contribute the most to revenue and profit, and where are the growth opportunities?
+
+select Region, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by Region order by Revenue, Total_Profit Desc
+
+select City, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by City order by Revenue, Total_Profit Desc
