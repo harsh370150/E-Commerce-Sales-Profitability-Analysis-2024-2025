@@ -45,3 +45,8 @@ Case
 	Else 'Autumn'
 End
 order by Purchasing_Count Desc
+
+
+--Which payment methods are most popular, and how does revenue vary across different payment methods?
+
+select Payment_Mode, ROUND(SUM(Sales), 2)  As Revenue From dbo.Ecommerce_Sales_Data group by Payment_Mode order by Revenue Desc
