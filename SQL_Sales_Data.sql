@@ -54,3 +54,7 @@ select Payment_Mode, ROUND(SUM(Sales), 2)  As Revenue From dbo.Ecommerce_Sales_D
 --How does business performance in 2025 compare with 2024 in terms of revenue, profit, and order volume?
 
 select YEAR(Order_Date) as Performance_Date, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit, SUM(Quantity) as Sales_Volume From dbo.Ecommerce_Sales_Data where YEAR(Order_Date) > 2023 group by YEAR(Order_Date) order by Revenue Desc, Total_Profit, Sales_Volume
+
+--Which combination of product category, region, and discount strategy delivers the highest profitability?
+
+select Category, Region, Discount, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by Category, Region, Discount order by Total_Profit Desc
