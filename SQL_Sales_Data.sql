@@ -13,3 +13,7 @@ select Category,ROUND(SUM(Sales), 2)  As Revenue, SUM(Quantity) as Sales_Volume,
 --Which products generate high revenue but low profit margins, and what factors contribute to this?
 
 select Product_Name,ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit, ROUND((SUM(Profit) * 100.0) / NULLIF(SUM(Sales), 0), 2) as Profit_Margin  From dbo.Ecommerce_Sales_Data group by Product_Name order by Profit_Margin
+
+--How do different discount percentages affect sales revenue and profitability?
+
+select Discount, ROUND(SUM(Sales), 2)  As Revenue, ROUND(SUM(Profit), 2) as Total_Profit From dbo.Ecommerce_Sales_Data group by Discount order by Revenue, Total_Profit Desc
